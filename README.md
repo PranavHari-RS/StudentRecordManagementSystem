@@ -51,3 +51,7 @@ management and record tracking.
 ## Author
 
 Pranav Hari R S
+
+## Repository Status
+
+This project is maintained using Git and GitHub.
