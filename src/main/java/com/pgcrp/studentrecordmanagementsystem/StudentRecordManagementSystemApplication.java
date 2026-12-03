@@ -38,7 +38,8 @@ public class StudentRecordManagementSystemApplication
             System.out.println("1. Add Student");
             System.out.println("2. View All Students");
             System.out.println("3. Search Student by ID");
-            System.out.println("4. Exit");
+            System.out.println("4. Search Student by Name");
+            System.out.println("5. Exit");
 
             System.out.print("Enter your choice: ");
 
@@ -59,12 +60,14 @@ public class StudentRecordManagementSystemApplication
 
                 case 3 -> searchStudent(scanner);
 
-                case 4 -> System.out.println("Application closed.");
+                case 4 -> searchStudentByName(scanner);
+
+                case 5 -> System.out.println("Application closed.");
 
                 default -> System.out.println("Invalid choice.");
             }
 
-        } while (choice != 4);
+        } while (choice != 5);
     }
 
     private void addStudent(Scanner scanner) {
@@ -116,6 +119,28 @@ public class StudentRecordManagementSystemApplication
             System.out.println("Student found!");
             student.displayStudent();
         } else {
+            System.out.println("Student not found!");
+        }
+    }
+
+    private void searchStudentByName(Scanner scanner) {
+
+        System.out.print("Enter Student Name: ");
+        String name = scanner.nextLine();
+
+        boolean found = false;
+
+        for (Student student : studentService.getAllStudents()) {
+
+            if (student.getName().equalsIgnoreCase(name)) {
+
+                System.out.println("Student Found!");
+                student.displayStudent();
+                found = true;
+            }
+        }
+
+        if (!found) {
             System.out.println("Student not found!");
         }
     }
