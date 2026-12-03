@@ -6,8 +6,8 @@
 A Java-based Student Record Management System developed
 using Spring Boot and Maven.
 
-The application provides a console-based interface
-to manage student information.
+The application supports efficient student information
+management and record tracking.
 
 ## Technologies Used
 
